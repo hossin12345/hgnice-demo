@@ -1,0 +1,1 @@
+HGZY-style Big/Small demo. Virtual coins only; no real-money betting, deposit or withdrawal.

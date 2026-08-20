@@ -1,22 +1,70 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HG Nice Demo</title>
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HGZY Style Demo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#202431;font-family:Arial,sans-serif}.app{max-width:900px;margin:auto;padding-bottom:80px}header{height:68px;background:#171a27;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 18px;position:sticky;top:0}.logo{font-size:24px;font-weight:900}.logo b{color:#ffb300}.bal{background:#292d3d;padding:10px 14px;border-radius:22px;color:#ffd45b;font-weight:bold}main{padding:18px}.hero{background:linear-gradient(135deg,#22283b,#353b55);color:white;border-radius:18px;padding:25px}.hero h1{margin:6px 0;font-size:30px}.hero p{color:#cbd0df}.tag{font-size:11px;letter-spacing:2px;color:#ffca3a;font-weight:bold}.games{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card,.panel{background:white;border-radius:15px;padding:17px;box-shadow:0 5px 18px #0001}.icon{font-size:36px}.card p{color:#7b8190;font-size:13px}.btn{border:0;background:#ffb300;color:#171a27;font-weight:900;padding:11px 14px;border-radius:9px;cursor:pointer}.card .btn{width:100%}.notice{margin-top:15px;background:#eafff1;color:#16733d;padding:13px;border-radius:10px;font-weight:bold}.hidden{display:none}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 5px;border-bottom:1px solid #eee;font-size:13px}.win{color:#159447}.loss{color:#d64545}nav{position:fixed;bottom:0;left:0;right:0;max-width:900px;margin:auto;background:#171a27;display:flex;justify-content:space-around;padding:9px}nav button{background:none;border:0;color:#aaa;display:flex;flex-direction:column;align-items:center;font-size:20px}nav span{font-size:11px}nav .active{color:#ffbd19}.profile{text-align:center}.avatar{width:65px;height:65px;background:#ffb300;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:28px;font-weight:bold}@media(max-width:600px){main{padding:14px}.hero h1{font-size:26px}}
-</style></head><body><div class="app">
-<header><div class="logo">HG<b>NICE</b> <small>DEMO</small></div><div class="bal">🪙 <span id="balance">999999999</span></div></header>
+*{box-sizing:border-box}body{margin:0;background:#eef1f5;font-family:Arial,sans-serif;color:#20242b}
+.app{max-width:480px;margin:auto;min-height:100vh;background:#f5f6f8}
+header{background:linear-gradient(135deg,#e53935,#ff7043);color:#fff;padding:18px 16px 22px;border-radius:0 0 20px 20px}
+.logo{font-size:25px;font-weight:800}.tag{font-size:12px;opacity:.9;margin-top:3px}
+.balance{margin-top:15px;background:#ffffff22;border:1px solid #ffffff40;border-radius:14px;padding:12px}
+.balance small{opacity:.9}.amount{font-size:28px;font-weight:800;margin-top:3px}
+.demo{display:inline-block;margin-top:6px;background:#fff;color:#e53935;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:bold}
+main{padding:13px}.menu{display:flex;gap:8px;overflow:auto;margin-bottom:12px}.menu button{border:0;background:#fff;border-radius:20px;padding:10px 14px;font-weight:700;white-space:nowrap}.menu .on{background:#e53935;color:#fff}
+.card{background:#fff;border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #0000000c}
+.center{text-align:center}.muted{font-size:13px;color:#7b8490}.round{font-size:19px;font-weight:800}.timer{font-size:34px;color:#e53935;font-weight:800;margin:7px}
+.choices{display:flex;gap:10px}.pick{flex:1;border:0;border-radius:13px;padding:15px;color:#fff;font-size:18px;font-weight:800}.big{background:#e53935}.small{background:#2979ff}.pick:disabled{opacity:.45}
+.note{margin-top:10px;background:#fff8e1;border-radius:10px;padding:9px;color:#795600;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f7f8fa;border-radius:12px;padding:12px}.num{font-size:20px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 4px;border-bottom:1px solid #eee;text-align:center}.pill{color:#fff;padding:4px 8px;border-radius:10px;font-weight:700}.r{background:#e53935}.b{background:#2979ff}
+footer{position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px}.nav{border:0;background:none;color:#6b7280;font-size:11px}.nav.active{color:#e53935;font-weight:800}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">HGZY DEMO</div><div class="tag">Big • Small • Color — Virtual Game</div>
+<div class="balance"><small>Demo Balance</small><div class="amount" id="balance">10,000</div><span class="demo">DEMO ONLY</span></div></header>
 <main>
-<section id="home"><div class="hero"><div class="tag">VIRTUAL PLAYGROUND</div><h1>Play with Demo Credits</h1><p>কোনো আসল টাকা নেই। সবকিছু শুধু simulation.</p><button class="btn" onclick="resetDemo()">Reset Balance</button></div>
-<h2>Demo Games</h2><div class="games"><div class="card"><div class="icon">🎯</div><h3>Lucky 3</h3><p>Virtual credits only</p><button class="btn" onclick="play('Lucky 3')">PLAY DEMO</button></div>
-<div class="card"><div class="icon">🎨</div><h3>Color Spin</h3><p>Virtual credits only</p><button class="btn" onclick="play('Color Spin')">PLAY DEMO</button></div>
-<div class="card"><div class="icon">🔢</div><h3>Number Rush</h3><p>Virtual credits only</p><button class="btn" onclick="play('Number Rush')">PLAY DEMO</button></div>
-<div class="card"><div class="icon">🎲</div><h3>Dice Star</h3><p>Virtual credits only</p><button class="btn" onclick="play('Dice Star')">PLAY DEMO</button></div></div><div id="notice" class="notice hidden"></div></section>
-<section id="history" class="hidden"><h2>Demo History</h2><div class="panel"><table><thead><tr><th>Game</th><th>Result</th><th>Credits</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section id="profile" class="hidden"><h2>Profile</h2><div class="panel profile"><div class="avatar">D</div><h3>demo</h3><p>Invitation code: DEMO2026</p><p>Balance: <b id="pbal"></b> credits</p><button class="btn" onclick="resetDemo()">Restore Unlimited Demo Credits</button></div></section>
-</main><nav><button class="active" onclick="show('home',this)">⌂<span>Home</span></button><button onclick="show('history',this)">▤<span>History</span></button><button onclick="show('profile',this)">◉<span>Profile</span></button></nav>
-</div><script>
-let data=JSON.parse(localStorage.getItem('hgdemo')||'null')||{balance:999999999,history:[]};
-function save(){localStorage.setItem('hgdemo',JSON.stringify(data));render()}
-function render(){balance.textContent=data.balance.toLocaleString();pbal.textContent=data.balance.toLocaleString();rows.innerHTML=data.history.map(x=>'<tr><td>'+x.game+'</td><td class="'+(x.result==='WIN'?'win':'loss')+'">'+x.result+'</td><td>'+x.amount.toLocaleString()+'</td><td>'+x.time+'</td></tr>').join('')}
-function play(game){let stake=1000,win=Math.random()>.5;data.balance+=win?stake:-stake;data.history.unshift({game:game,result:win?'WIN':'LOSS',amount:stake,time:new Date().toLocaleString()});data.history=data.history.slice(0,30);notice.textContent=game+': '+(win?'Demo win ':'Demo loss ')+stake.toLocaleString()+' credits';notice.classList.remove('hidden');save()}
-function resetDemo(){data={balance:999999999,history:[]};save();notice.classList.add('hidden')}
-function show(id,el){['home','history','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}render();
-</script></body></html>
+<div class="menu"><button class="on">Big Small</button><button>Color</button><button>Results</button><button>History</button></div>
+
+<section class="card center">
+<div class="muted">Current Round</div><div class="round" id="round">#20260820001</div>
+<div class="timer" id="timer">00:30</div>
+<div class="choices">
+<button class="pick big" id="big" onclick="selectChoice('BIG')">BIG</button>
+<button class="pick small" id="small" onclick="selectChoice('SMALL')">SMALL</button>
+</div>
+<div class="note">এটি সম্পূর্ণ ডেমো। কোনো বাস্তব টাকা, deposit, withdrawal বা real-money betting নেই।</div>
+</section>
+
+<section class="card">
+<div class="stats"><div class="stat"><div class="muted">Your Choice</div><div class="num" id="choice">None</div></div><div class="stat"><div class="muted">Last Result</div><div class="num" id="last">BIG</div></div></div>
+</section>
+
+<section class="card"><h3>Recent Results</h3>
+<table><thead><tr><th>Round</th><th>Number</th><th>Result</th></tr></thead><tbody id="history"></tbody></table>
+</section>
+</main>
+<footer><button class="nav active">🏠<br>Home</button><button class="nav">🎮<br>Game</button><button class="nav">📊<br>Results</button><button class="nav">👤<br>Profile</button></footer>
+</div>
+<script>
+let round=20260820001,time=30,choice='None';
+let rows=[[round-1,7,'BIG'],[round-2,3,'SMALL'],[round-3,8,'BIG'],[round-4,2,'SMALL'],[round-5,6,'BIG']];
+function render(){
+document.getElementById('round').textContent='#'+round;
+document.getElementById('timer').textContent='00:'+String(time).padStart(2,'0');
+document.getElementById('choice').textContent=choice;
+document.getElementById('last').textContent=rows[0][2];
+document.getElementById('history').innerHTML=rows.map(x=>`<tr><td>#${x[0]}</td><td>${x[1]}</td><td><span class="pill ${x[2]=='BIG'?'r':'b'}">${x[2]}</span></td></tr>`).join('');
+}
+function selectChoice(v){choice=v;document.getElementById('big').disabled=true;document.getElementById('small').disabled=true;render()}
+function nextRound(){
+let n=Math.floor(Math.random()*10),result=n>=5?'BIG':'SMALL';
+rows.unshift([round,n,result]);rows=rows.slice(0,5);round++;time=30;choice='None';
+document.getElementById('big').disabled=false;document.getElementById('small').disabled=false;render();
+}
+setInterval(()=>{time--;if(time<0)nextRound();render()},1000);render();
+</script>
+</body></html>
